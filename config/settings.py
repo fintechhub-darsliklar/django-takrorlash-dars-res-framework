@@ -30,6 +30,8 @@ INSTALLED_APPS = [
     'import_export',
     'rest_framework',
     'django_filters',
+    'drf_spectacular',
+    'modernrpc',
 ]
 
 MIDDLEWARE = [
@@ -43,6 +45,17 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'config.urls'
+
+
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": "redis://13.48.71.127:6379",
+    }
+}
+
+
+
 
 TEMPLATES = [
     {
@@ -61,6 +74,11 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'config.wsgi.application'
+
+
+REST_FRAMEWORK = {
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+}
 
 
 # Database

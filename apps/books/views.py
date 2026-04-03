@@ -7,6 +7,12 @@ from rest_framework.generics import ListCreateAPIView, RetrieveUpdateDestroyAPIV
 from rest_framework.pagination import PageNumberPagination
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import SearchFilter, OrderingFilter
+from rest_framework.viewsets import ModelViewSet
+from time import sleep
+from django.core.cache import cache
+
+
+
 
 
 
@@ -33,9 +39,21 @@ class BookRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
         return Books.objects.filter(id=2)
 
 
+class AuthorViewSet(ModelViewSet):
+    queryset = Author.objects.all()
+    serializer_class = AuthorSeralizer
+    pagination_class = MyPaginator
 
+    def get_queryset(self):
+        value = cache.get('author_list')
+        if value:
+            return value
+        data = super().get_queryset()
+        cache.set('author_list', data, 900)
+        sleep(10)
+        return data
 
-
+# swagger, redoc
 
 
 
